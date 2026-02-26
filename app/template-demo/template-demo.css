@@ -1,0 +1,44 @@
+/* Minimalist Input Styling */
+.minimalist-input {
+  border: none;
+  border-bottom: 1px solid #dee2e6;
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+  background-color: transparent;
+  transition: all 0.3s ease;
+}
+
+.minimalist-input:focus {
+  box-shadow: none;
+  border-bottom: 2px solid #212529;
+  background-color: transparent;
+}
+
+/* Label Styling */
+.mini-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #6c757d;
+}
+
+/* Button hover effect */
+.btn-dark:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+}
+
+.tracking-wider {
+  letter-spacing: 2px;
+}
+
+.transition-all {
+  transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.2s ease;
+}
+
+/* Optional: Slight lift effect when valid and hovered */
+.btn-primary:hover {
+  transform: translateY(-2px);
+}

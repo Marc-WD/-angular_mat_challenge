@@ -1,0 +1,60 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center fw-bold fs-4" routerLink="/">
+      <i class="bi bi-ui-checks-grid me-2"></i>
+      <span>Form<span class="opacity-75 fw-light">Demo</span></span>
+    </a>
+
+    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item">
+          <a class="nav-link px-3" routerLink="/reactive-demo" routerLinkActive="active">
+            <i class="bi bi-lightning-charge me-1"></i> Reactive
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link px-3" routerLink="/template-demo" routerLinkActive="active">
+            <i class="bi bi-layout-text-sidebar me-1"></i> Template
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link px-3" routerLink="/custom-form" routerLinkActive="active">
+            <i class="bi bi-gear me-1"></i> Custom
+          </a>
+        </li>
+
+        <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+          <a class="btn btn-light text-primary fw-bold px-4 rounded-pill shadow-sm"
+             routerLink="/register"
+             routerLinkActive="active-btn">
+            <i class="bi bi-person-plus me-1"></i> Register
+          </a>
+        </li>
+
+        <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+          <a class="btn border-0 text-white fw-bold px-4 rounded-pill shadow"
+            style="background: linear-gradient(45deg, #0d6efd, #0dcaf0);"
+            routerLink="/new-register"
+            routerLinkActive="active-btn">
+            <i class="bi bi-person-plus-fill me-2"></i>New Register
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-8"> <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="card-body p-4 p-md-5">
+          <router-outlet />
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

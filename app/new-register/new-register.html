@@ -1,0 +1,153 @@
+<div [class.dark-theme]="isDarkMode" class="page-wrapper">
+  <mat-toolbar color="primary" class="main-header elevation-z4">
+    <div class="header-content">
+      <mat-icon class="logo-icon">event_available</mat-icon>
+      <span class="brand-name">Summit 2026</span>
+      <span class="spacer"></span>
+
+      <div class="theme-toggle-group">
+        <mat-icon class="toggle-icon">{{ isDarkMode ? 'dark_mode' : 'light_mode' }}</mat-icon>
+        <mat-slide-toggle [checked]="isDarkMode" (change)="toggleTheme()" color="warn"></mat-slide-toggle>
+      </div>
+
+      <button mat-icon-button [matMenuTriggerFor]="appMenu">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+    </div>
+  </mat-toolbar>
+
+  <div class="content-container">
+    @if (!submitted) {
+    <div class="form-shell">
+      <div class="welcome-text">
+        <h1>Registration Portal</h1>
+        <p>Complete the steps below to secure your spot.</p>
+      </div>
+
+      <mat-card class="stepper-card">
+        <mat-stepper linear #stepper class="custom-stepper">
+          <mat-step [stepControl]="formdata.get('accountInfo')!">
+            <form [formGroup]="$any(formdata.get('accountInfo'))" class="step-content">
+              <ng-template matStepLabel>Account</ng-template>
+              <div class="form-grid">
+                <mat-form-field appearance="outline">
+                  <mat-label>Username</mat-label>
+                  <input matInput formControlName="userName" required placeholder="johndoe">
+                  <mat-icon matSuffix>person</mat-icon>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Password</mat-label>
+                  <input matInput type="password" formControlName="password" required>
+                  <mat-hint>8+ alphanumeric, start with a letter</mat-hint>
+                  @if (formdata.get('accountInfo.password')?.hasError('pattern')) {
+                    <mat-error>Invalid format</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+              <div class="action-buttons">
+                <button mat-flat-button color="primary" matStepperNext type="button" class="wide-btn">Next Step</button>
+              </div>
+            </form>
+          </mat-step>
+
+          <mat-step [stepControl]="formdata.get('personalInfo')!">
+            <form [formGroup]="$any(formdata.get('personalInfo'))" class="step-content">
+              <ng-template matStepLabel>Personal</ng-template>
+              <div class="form-grid">
+                <mat-form-field appearance="outline">
+                  <mat-label>Email Address</mat-label>
+                  <input matInput formControlName="email" type="email" required placeholder="email@example.com">
+                  <mat-icon matSuffix>email</mat-icon>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Date of Birth</mat-label>
+                  <input matInput [matDatepicker]="picker" formControlName="birthDate" required>
+                  <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                  <mat-datepicker #picker></mat-datepicker>
+                  @if (formdata.get('personalInfo.birthDate')?.hasError('tooYoung')) {
+                    <mat-error>Must be born 2006 or earlier</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+
+              <div class="custom-section">
+                <label class="section-label">Gender Identity</label>
+                <mat-radio-group formControlName="gender" class="modern-radio-group">
+                  <mat-radio-button value="male">Male</mat-radio-button>
+                  <mat-radio-button value="female">Female</mat-radio-button>
+                  <mat-radio-button value="other">Other</mat-radio-button>
+                </mat-radio-group>
+              </div>
+
+              <div class="action-buttons">
+                <button mat-button matStepperPrevious type="button">Back</button>
+                <button mat-flat-button color="primary" matStepperNext type="button">Continue</button>
+              </div>
+            </form>
+          </mat-step>
+
+          <mat-step>
+            <form [formGroup]="$any(formdata.get('additionalInfo'))" class="step-content">
+              <ng-template matStepLabel>Preferences</ng-template>
+
+              <label class="section-label">Interest Tracks</label>
+              <mat-chip-set class="chip-container">
+                @for (item of interests; track item) {
+                  <mat-chip-option selected color="accent">{{item}}</mat-chip-option>
+                }
+              </mat-chip-set>
+
+              <div class="slider-box">
+                <label class="section-label">Skill Level: <span class="highlight">{{formdata.get('additionalInfo.skillLevel')?.value}}</span></label>
+                <mat-slider min="1" max="10" step="1" discrete>
+                  <input matSliderThumb formControlName="skillLevel">
+                </mat-slider>
+              </div>
+
+              <div class="terms-box">
+                <mat-checkbox formControlName="agree" required>I accept the terms and conditions</mat-checkbox>
+              </div>
+
+              <div class="action-buttons">
+                <button mat-button matStepperPrevious type="button">Back</button>
+                <button mat-flat-button color="warn" (click)="onSubmit()" [disabled]="formdata.invalid" class="submit-btn">Complete Registration</button>
+              </div>
+            </form>
+          </mat-step>
+        </mat-stepper>
+      </mat-card>
+    </div>
+    } @else {
+      <div class="success-screen">
+        <div class="success-card">
+          <mat-icon class="done-icon">check_circle</mat-icon>
+          <h2>Registration Confirmed!</h2>
+          <p>Welcome to the Summit, <strong>{{formdata.get('accountInfo.userName')?.value}}</strong>.</p>
+          <button mat-stroked-button color="primary" (click)="resetForm()">Register Another</button>
+        </div>
+      </div>
+    }
+
+    <mat-accordion class="info-accordion">
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Event Requirements</mat-panel-title>
+        </mat-expansion-panel-header>
+        <p class="panel-text">Participants must be born in 2006 or earlier to access the Main Hall and technical workshops.</p>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+</div>
+
+<mat-menu #appMenu="matMenu">
+  <button mat-menu-item (click)="resetForm()">
+    <mat-icon>refresh</mat-icon>
+    <span>Reset Form</span>
+  </button>
+  <button mat-menu-item>
+    <mat-icon>help_outline</mat-icon>
+    <span>Help Center</span>
+  </button>
+</mat-menu>

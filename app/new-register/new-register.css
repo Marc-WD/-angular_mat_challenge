@@ -1,0 +1,209 @@
+/* Variables for consistency */
+:root {
+  --bg-color: #f4f7f9;
+  --card-bg: #ffffff;
+  --text-main: #2c3e50;
+  --text-muted: #64748b;
+  --primary-color: #3f51b5;
+  --transition: all 0.3s ease;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --hover-overlay: rgba(0, 0, 0, 0.04);
+}
+
+.dark-theme {
+  --bg-color: #000000;
+  --card-bg: #ebebeb;
+  --text-main: #1a1a1a;
+  --text-muted: #424242;
+  --border-color: rgba(255, 255, 255, 0.12);
+  --hover-overlay: rgba(255, 255, 255, 0.08);
+}
+
+/* Layout */
+.page-wrapper {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  transition: var(--transition);
+  font-family: 'Roboto', sans-serif;
+}
+
+.header-content {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.brand-name {
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-left: 8px;
+}
+
+.content-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* Typography */
+.welcome-text {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.welcome-text h1 {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.welcome-text p {
+  color: var(--text-muted);
+}
+
+/* Stepper Card */
+.stepper-card {
+  border-radius: 16px !important;
+  overflow: hidden;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+  background-color: var(--card-bg) !important;
+  transition: box-shadow 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+}
+
+.stepper-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.custom-stepper {
+  background: transparent !important;
+}
+
+.step-content {
+  padding: 24px 10px;
+}
+
+/* Form Styling */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+.section-label {
+  display: block;
+  font-weight: 600;
+  margin: 24px 0 12px;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.modern-radio-group {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.slider-box {
+  margin: 30px 0;
+  padding: 15px;
+  background: var(--hover-overlay);
+  border-radius: 8px;
+  transition: var(--transition);
+}
+
+.highlight {
+  color: var(--primary-color);
+  font-size: 1.2rem;
+}
+
+.terms-box {
+  margin: 20px 0;
+}
+
+/* Buttons */
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.wide-btn {
+  padding: 0 32px !important;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 30px !important;
+  font-weight: 600;
+}
+
+/* Success Screen */
+.success-screen {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.success-card {
+  background: var(--card-bg);
+  padding: 40px;
+  border-radius: 20px;
+  display: inline-block;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.done-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: #4caf50;
+  margin-bottom: 16px;
+}
+
+/* Accordion Fix (The white container issue) */
+.info-accordion {
+  margin-top: 40px;
+  box-shadow: none !important;
+}
+
+.info-accordion mat-expansion-panel {
+  background-color: var(--card-bg) !important;
+  color: var(--text-main) !important;
+  transition: var(--transition);
+}
+
+.info-accordion mat-panel-title {
+  color: var(--text-main) !important;
+}
+
+.panel-text {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Helpers */
+.spacer { flex: 1 1 auto; }
+.theme-toggle-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 16px;
+}
+
+/* Ensure material icons and labels adapt */
+.dark-theme .mat-step-label,
+.dark-theme .mat-step-icon:not(.mat-step-icon-selected) {
+  color: var(--text-muted) !important;
+}

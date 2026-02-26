@@ -1,0 +1,119 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+
+      <div class="text-center mb-5">
+        <h1 class="display-6 fw-bold text-dark">Project Brief</h1>
+        <p class="text-muted">Define your next great idea</p>
+      </div>
+
+      <form [formGroup]="projectForm" (ngSubmit)="onSubmit()" class="bg-white p-4 shadow-sm rounded-4">
+
+        <div class="mb-4">
+          <label class="form-label mini-label">Project Title</label>
+          <input type="text" formControlName="projectName" class="form-control minimalist-input"
+                 placeholder="e.g. Phoenix Web Redesign" [class.is-invalid]="isInvalid('projectName')">
+          @if (isInvalid('projectName')) { <div class="invalid-feedback">Title must be at least 5 characters.</div> }
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-4">
+            <label class="form-label mini-label">Contact Email</label>
+            <input type="email" formControlName="clientEmail" class="form-control minimalist-input"
+                   placeholder="client@company.com" [class.is-invalid]="isInvalid('clientEmail')">
+          </div>
+          <div class="col-md-6 mb-4">
+            <label class="form-label mini-label">Priority Level</label>
+            <select formControlName="priority" class="form-select minimalist-input" [class.is-invalid]="isInvalid('priority')">
+              <option value="" disabled>Select Priority</option>
+              <option value="Low">Low — Backburner</option>
+              <option value="Medium">Medium — Standard</option>
+              <option value="High">High — Urgent</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label mini-label d-block">Project Nature</label>
+          <div class="btn-group w-100 mt-2" role="group">
+            <input type="radio" class="btn-check" formControlName="projectType" id="internal" value="Internal">
+            <label class="btn btn-outline-dark rounded-start-pill py-2" for="internal">Internal</label>
+
+            <input type="radio" class="btn-check" formControlName="projectType" id="external" value="External">
+            <label class="btn btn-outline-dark rounded-end-pill py-2" for="external">External / Client</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-4">
+            <label class="form-label mini-label">Target Deadline</label>
+            <input type="date" formControlName="deadline" class="form-control minimalist-input" [class.is-invalid]="isInvalid('deadline')">
+          </div>
+          <div class="col-md-6 mb-4">
+            <label class="form-label mini-label">Budget Range</label>
+            <select formControlName="budgetRange" class="form-select minimalist-input" [class.is-invalid]="isInvalid('budgetRange')">
+              <option value="" disabled>Select Range</option>
+              <option value="$1k - $5k">$1k - $5k</option>
+              <option value="$5k - $15k">$5k - $15k</option>
+              <option value="$15k+">$15k+</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-5">
+          <label class="form-label mini-label">Project Brief (Short Notes)</label>
+          <textarea formControlName="brief" rows="3" class="form-control minimalist-input bg-light-subtle p-3"
+                    placeholder="Describe the core objective..."></textarea>
+          <div class="text-end extra-small text-muted mt-1">Max 200 characters</div>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit"
+                  class="btn btn-lg rounded-pill py-3 fw-bold text-uppercase shadow-sm transition-all"
+                  [class.btn-secondary]="!projectForm.valid"
+                  [class.btn-primary]="projectForm.valid">
+            Generate Project Brief
+          </button>
+        </div>
+      </form>
+
+      @if (submitted && displayData) {
+        <div class="mt-5 p-5 bg-dark text-white rounded-5 shadow-lg animate__animated animate__fadeInUp">
+          <div class="d-flex justify-content-between align-items-start mb-4">
+            <div>
+              <span class="badge rounded-pill bg-primary mb-2 text-uppercase">{{ displayData.projectType }}</span>
+              <h2 class="mb-0">{{ displayData.projectName }}</h2>
+            </div>
+            <div class="text-end">
+              <p class="small text-secondary mb-0">DEADLINE</p>
+              <p class="fw-bold text-info">{{ displayData.deadline }}</p>
+            </div>
+          </div>
+
+          <hr class="border-secondary opacity-25">
+
+          <div class="row py-3">
+            <div class="col-4 border-end border-secondary border-opacity-25">
+              <p class="small text-secondary text-uppercase mb-1">Priority</p>
+              <p class="mb-0">{{ displayData.priority }}</p>
+            </div>
+            <div class="col-4 border-end border-secondary border-opacity-25 ps-4">
+              <p class="small text-secondary text-uppercase mb-1">Budget</p>
+              <p class="mb-0">{{ displayData.budgetRange }}</p>
+            </div>
+            <div class="col-4 ps-4">
+              <p class="small text-secondary text-uppercase mb-1">Contact</p>
+              <p class="mb-0 text-truncate">{{ displayData.clientEmail }}</p>
+            </div>
+          </div>
+
+          <div class="mt-4 p-3 bg-secondary bg-opacity-10 rounded-3">
+            <p class="small text-info text-uppercase fw-bold mb-2">The Objective</p>
+            <p class="mb-0 fst-italic">"{{ displayData.brief }}"</p>
+          </div>
+        </div>
+      }
+
+    </div>
+  </div>
+</div>
